@@ -1,0 +1,296 @@
+* {
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.selection-panel {
+  width: 360px;
+  height: 520px;
+  margin: 150px;
+  padding: 10px;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  width: 343px;
+  height: 24px;
+}
+
+.panel-title {
+  color: #ff6b82;
+  margin: 0 4px;
+  font-size: 25px;
+  font-weight: 500;
+}
+
+.line {
+  flex: 1;
+  height: 1px;
+  background: #c8c8c8;
+}
+
+.cards {
+  margin-bottom: 15px;
+  opacity: 1;
+}
+
+.card {
+  border: 2px solid #c8c8c8;
+  padding: 15px;
+  margin: 15px 0;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: border-color 0.3s;
+  position: relative;
+  overflow: visible;
+}
+
+.card.active {
+  border-color: #ff6b82;
+  background-color: #fff9fa;
+}
+
+.card.active .card-options {
+  max-height: 180px;
+  padding-top: 10px;
+}
+
+.card-details {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.card-options {
+  max-height: 0;
+  overflow: hidden;
+  padding: 0;
+  transition:
+    max-height 0.35s ease,
+    padding 0.35s ease;
+}
+
+.radio-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.radio-wrap input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.radio-custom {
+  width: 18px;
+  height: 18px;
+  border: 2px solid #ff6b82;
+  border-radius: 50%;
+  position: relative;
+}
+
+.radio-wrap input:checked + .radio-custom::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  background: #ff6b82;
+  border-radius: 50%;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.card-info {
+  flex: 1;
+}
+
+.unit {
+  color: black;
+  font-weight: 500;
+}
+
+.discount {
+  background: #ff6b82;
+  color: #fff;
+  padding: 2px 6px;
+  font-size: 12px;
+  margin-left: 6px;
+}
+
+.sub-title {
+  font-size: 12px;
+  color: #666;
+  margin: 0;
+}
+
+.price {
+  text-align: left;
+}
+
+.current {
+  font-weight: 500;
+  color: black;
+}
+
+.old {
+  font-size: 12px;
+  color: #c8c8c8;
+  text-decoration: line-through;
+  margin: 0;
+}
+
+.labels {
+  display: grid;
+  grid-template-columns: 105px 1fr 1fr;
+  font-size: 11px;
+  margin-left: 25px;
+  margin-top: 10px;
+}
+
+.label-choices {
+  font-size: 12px;
+  margin: 5px 0px;
+  gap: 8px;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+}
+
+.select-wrap {
+  position: relative;
+  width: 100px;
+  overflow: visible;
+}
+
+.select {
+  width: 70px;
+  height: 23px;
+  padding: 4px;
+  font-size: 12px;
+  border: 1px solid #c8c8c8;
+  border-radius: 2px;
+  background-color: #fff;
+  color: #000;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+}
+
+.select-wrap::after {
+  content: "";
+  position: absolute;
+  right: 35px;
+  top: 50%;
+  transform: translateY(-50%);
+  border-left: 4px solid transparent;
+  border-right: 4px solid transparent;
+  border-top: 5px solid #000;
+  pointer-events: none;
+}
+
+.summary {
+  display: flex;
+  justify-content: space-between;
+  margin: 14px 0;
+  font-family: Inter;
+  font-weight: 500;
+  font-style: Medium;
+  font-size: 14px;
+  line-height: 100%;
+  letter-spacing: 0%;
+}
+
+.delivery-type {
+  color: #ff6b82;
+  font-size: 15px;
+}
+
+.addButton {
+  width: 100%;
+  padding: 6px;
+  background: #ff6b82;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-weight: 500;
+  height: 40;
+  border-radius: 4px;
+  padding: 10px;
+}
+
+.add-sign {
+  font-size: 22px;
+  padding: 6px;
+}
+
+.add-text {
+  font-size: 15px;
+}
+
+.brand-credit {
+  width: 129;
+  height: 15;
+  opacity: 1;
+  top: 542px;
+  left: 271px;
+  font-family: Inter;
+  font-weight: 400;
+  font-style: Italic;
+  font-size: 14px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  margin-left: 205px;
+  margin-top: 5px;
+  color: #c8c8c8;
+}
+
+.badge {
+  position: absolute;
+  top: -10px;
+  right: 4px;
+  height: 1.5rem;
+  background: #ff6b82;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 4px;
+  z-index: 2;
+}
+
+.badge::before {
+  position: absolute;
+  content: "";
+  top: 0.01rem;
+  right: -0.4rem;
+  border: 0.3rem solid #ff6b82;
+  border-right-color: transparent;
+  border-top-color: transparent;
+  z-index: -1;
+}
+
+.badge::after {
+  position: absolute;
+  content: "";
+  top: -0.01rem;
+  left: -0.4rem;
+  border: 0.3rem solid #ff6b82;
+  border-left-color: transparent;
+  border-top-color: transparent;
+  z-index: -1;
+}
